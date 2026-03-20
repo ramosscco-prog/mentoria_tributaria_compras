@@ -1,0 +1,993 @@
+<!--
+════════════════════════════════════════════════════════════════
+  ATIVAR ENVIO AUTOMÁTICO DE E-MAIL — apenas 1 passo
+════════════════════════════════════════════════════════════════
+
+  1. Acesse: https://web3forms.com
+  2. Digite seu e-mail (fernando@excutivebpo.com.br) e clique
+     em "Create your free Access Key"
+  3. Abra o e-mail que você receber e copie a chave (Access Key)
+  4. Cole a chave aqui embaixo, substituindo aa94f535-9fc0-4b9d-810f-968249bfd1fb:
+
+     const W3F_ACCESS_KEY = "aa94f535-9fc0-4b9d-810f-968249bfd1fb";
+
+  Pronto. Sem criar conta, sem senha, sem nenhuma outra config.
+  Plano gratuito: ilimitado.
+
+════════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Perfil — Mentoria Tributária para Compradores</title>
+<style>
+  :root {
+    --navy:   #1B3A6B;
+    --blue:   #2563EB;
+    --light:  #EFF6FF;
+    --amber:  #D97706;
+    --amber-bg: #FEF3C7;
+    --green:  #16A34A;
+    --green-bg: #F0FDF4;
+    --gray:   #F8FAFC;
+    --border: #CBD5E1;
+    --text:   #1E293B;
+    --muted:  #64748B;
+    --white:  #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F1F5F9;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── TOPO ── */
+  .header {
+    background: var(--navy);
+    color: white;
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  .header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-bottom: 8px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .header p  { font-size: 14px; color: #BFDBFE; }
+
+  /* ── BARRA DE PROGRESSO ── */
+  .progress-wrap {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 720px;
+    margin: 32px auto 80px;
+    padding: 0 16px;
+  }
+
+  /* ── INTRO ── */
+  .intro-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .intro-card h2 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+  .intro-card p  { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .intro-card .badge {
+    display: inline-block;
+    background: var(--light);
+    color: var(--blue);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    margin-top: 6px;
+  }
+
+  /* ── PERGUNTAS ── */
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
+    margin: 32px 0 12px;
+  }
+
+  .question-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .question-card.answered { border-color: var(--blue); }
+
+  .question-number {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .question-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+  }
+  .option:hover { border-color: var(--blue); background: var(--light); }
+  .option input[type="radio"] { margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; }
+  .option.selected { border-color: var(--blue); background: var(--light); }
+  .option .opt-label { font-weight: 600; color: var(--navy); margin-right: 4px; }
+  .option .opt-desc  { color: var(--muted); font-size: 13px; }
+
+  /* ── NOME ── */
+  .name-field {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+  }
+  .name-field label { font-size: 15px; font-weight: 600; display: block; margin-bottom: 10px; }
+  .name-field input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .name-field input:focus { outline: none; border-color: var(--blue); }
+
+  /* ── BOTÃO ── */
+  .btn-wrap { text-align: center; margin-top: 32px; }
+  .btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--blue); }
+  .btn:disabled { background: var(--border); cursor: not-allowed; }
+
+  /* ── RESULTADO ── */
+  #resultado { display: none; }
+
+  .result-hero {
+    border-radius: 14px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    text-align: center;
+    color: white;
+  }
+  .result-hero .result-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 8px;
+  }
+  .result-hero .result-name { font-size: 16px; opacity: .85; margin-bottom: 4px; }
+  .result-hero .result-title { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+  .result-hero .result-score { font-size: 14px; opacity: .75; }
+
+  .result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .result-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 500px) { .profile-grid { grid-template-columns: 1fr; } }
+
+  .profile-chip {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .profile-chip.active {
+    border-color: var(--blue);
+    background: var(--light);
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .profile-chip .chip-title { font-weight: 600; }
+  .profile-chip .chip-range { color: var(--muted); font-size: 12px; }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .dr-q { color: var(--muted); flex: 1; }
+  .detail-row .dr-a { font-weight: 600; color: var(--text); text-align: right; }
+
+  .recomendacao-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 14px;
+  }
+  .recomendacao-item:last-child { border-bottom: none; }
+  .rec-num {
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rec-content .rec-title { font-weight: 600; color: var(--navy); }
+  .rec-content .rec-desc  { color: var(--muted); font-size: 13px; }
+
+  .alert-box {
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .alert-amber { background: var(--amber-bg); border-left: 4px solid var(--amber); color: #92400E; }
+  .alert-green { background: var(--green-bg); border-left: 4px solid var(--green); color: #14532D; }
+
+  /* ── BOTÕES RESULTADO ── */
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .btn-outline {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--navy); color: white; }
+
+  /* ── TOAST / STATUS DE ENVIO ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90vw;
+  }
+  .toast.show { opacity: 1; }
+  .toast.ok   { background: var(--green); }
+  .toast.err  { background: #DC2626; }
+
+  .email-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .email-status.sending { background: #EFF6FF; color: var(--blue); border: 1px solid #BFDBFE; }
+  .email-status.sent    { background: var(--green-bg); color: #14532D; border: 1px solid #BBF7D0; }
+  .email-status.failed  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .progress-wrap, .header, #formulario, .result-actions { display: none !important; }
+    #resultado { display: block !important; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .result-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .profile-chip.active { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .alert-amber, .alert-green { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Mentoria Tributária para Compradores · Fernando Ramos</div>
+  <h1>Diagnóstico de Perfil</h1>
+  <p>Responda com honestidade — não há resposta certa ou errada.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-info">
+    <span id="prog-label">0 de 12 respondidas</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div>
+
+<div class="container">
+
+  <!-- ── FORMULÁRIO ── -->
+  <div id="formulario">
+
+    <div class="intro-card">
+      <h2>Antes de começar</h2>
+      <p>Este questionário leva cerca de <strong>5 minutos</strong> para ser respondido. Ele vai ajudar seu mentor a calibrar o ritmo e o foco da mentoria para a sua realidade.</p>
+      <p>Ao terminar, você verá seu perfil e poderá imprimir ou salvar o resultado em PDF para enviar ao mentor.</p>
+      <span class="badge">12 perguntas · resultado imediato</span>
+    </div>
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="section-label">Identificação</div>
+    <div class="name-field">
+      <label for="nome">Qual é o seu nome completo?</label>
+      <input type="text" id="nome" placeholder="Ex: Maria Souza" oninput="updateProgress()">
+    </div>
+
+    <!-- BLOCO 1: EXPERIÊNCIA EM COMPRAS -->
+    <div class="section-label">Bloco 1 — Experiência em Compras</div>
+
+    <div class="question-card" id="q1-card">
+      <div class="question-number">Pergunta 1 de 12</div>
+      <div class="question-text">Há quanto tempo você trabalha com compras ou suprimentos?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Menos de 1 ano</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>De 1 a 3 anos</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>De 3 a 7 anos</span></span></label>
+        <label class="option"><input type="radio" name="q1" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Mais de 7 anos</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q2-card">
+      <div class="question-number">Pergunta 2 de 12</div>
+      <div class="question-text">Como você descreve sua rotina de compras hoje?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Compro esporadicamente, não é minha função principal</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Compro regularmente, mas sigo processos definidos por outros</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Tenho autonomia nas negociações e processos de compra</span></span></label>
+        <label class="option"><input type="radio" name="q2" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Gerencio a área de compras ou analiso custos estrategicamente</span></span></label>
+      </div>
+    </div>
+
+    <!-- BLOCO 2: NOTA FISCAL -->
+    <div class="section-label">Bloco 2 — Nota Fiscal e Impostos no Dia a Dia</div>
+
+    <div class="question-card" id="q3-card">
+      <div class="question-number">Pergunta 3 de 12</div>
+      <div class="question-text">Quando você recebe uma NF-e de compra, o que costuma verificar?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Somente o valor total e os produtos</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Verifico preço, quantidade e CFOP, mas não entro nos impostos</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Verifico os impostos destacados (ICMS, IPI), mas nem sempre sei interpretá-los</span></span></label>
+        <label class="option"><input type="radio" name="q3" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Analiso todos os campos fiscais e consigo identificar inconsistências</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q4-card">
+      <div class="question-number">Pergunta 4 de 12</div>
+      <div class="question-text">O que você sabe sobre a NCM (Nomenclatura Comum do Mercosul)?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Nunca ouvi falar ou não sei o que é</span></span></label>
+        <label class="option"><input type="radio" name="q4" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Sei que existe e aparece na nota fiscal, mas não sei para que serve</span></span></label>
+        <label class="option"><input type="radio" name="q4" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Sei que define a tributação do produto, mas não consulto com frequência</span></span></label>
+        <label class="option"><input type="radio" name="q4" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Uso a NCM para identificar alíquotas, regimes e benefícios fiscais</span></span></label>
+      </div>
+    </div>
+
+    <!-- BLOCO 3: ICMS -->
+    <div class="section-label">Bloco 3 — ICMS</div>
+
+    <div class="question-card" id="q5-card">
+      <div class="question-number">Pergunta 5 de 12</div>
+      <div class="question-text">O que você entende por Substituição Tributária (ICMS-ST)?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Não conheço esse conceito</span></span></label>
+        <label class="option"><input type="radio" name="q5" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Já ouvi falar, mas não sei como impacta o custo de compra</span></span></label>
+        <label class="option"><input type="radio" name="q5" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Sei que o imposto é antecipado pelo fabricante e identifico produtos com ST</span></span></label>
+        <label class="option"><input type="radio" name="q5" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Consigo calcular o ICMS-ST e uso esse dado para comparar fornecedores</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q6-card">
+      <div class="question-number">Pergunta 6 de 12</div>
+      <div class="question-text">Você já precisou considerar o DIFAL (diferencial de alíquota) em alguma compra?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Não sei o que é DIFAL</span></span></label>
+        <label class="option"><input type="radio" name="q6" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Já ouvi falar, mas nunca calculei</span></span></label>
+        <label class="option"><input type="radio" name="q6" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Já me deparei com DIFAL e pedi ajuda para entender</span></span></label>
+        <label class="option"><input type="radio" name="q6" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Calculo e incluo o DIFAL no custo efetivo da compra interestadual</span></span></label>
+      </div>
+    </div>
+
+    <!-- BLOCO 4: FEDERAIS -->
+    <div class="section-label">Bloco 4 — PIS, COFINS e IPI</div>
+
+    <div class="question-card" id="q7-card">
+      <div class="question-number">Pergunta 7 de 12</div>
+      <div class="question-text">Você sabe a diferença entre regime cumulativo e não cumulativo de PIS/COFINS?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Não sei o que são PIS e COFINS</span></span></label>
+        <label class="option"><input type="radio" name="q7" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Sei que existem, mas não distingo os regimes</span></span></label>
+        <label class="option"><input type="radio" name="q7" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Sei que um gera crédito e o outro não, mas não calculo</span></span></label>
+        <label class="option"><input type="radio" name="q7" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Identifico o regime, calculo o crédito e uso isso na análise de custo</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q8-card">
+      <div class="question-number">Pergunta 8 de 12</div>
+      <div class="question-text">O que significa um produto ser "monofásico" para PIS/COFINS?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Não conheço esse termo</span></span></label>
+        <label class="option"><input type="radio" name="q8" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Já ouvi, mas não sei o impacto no custo</span></span></label>
+        <label class="option"><input type="radio" name="q8" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Sei que o imposto é concentrado e não gera crédito para quem compra</span></span></label>
+        <label class="option"><input type="radio" name="q8" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Identifico produtos monofásicos pela NCM e ajusto o custo efetivo adequadamente</span></span></label>
+      </div>
+    </div>
+
+    <!-- BLOCO 5: PRECIFICAÇÃO -->
+    <div class="section-label">Bloco 5 — Custo e Precificação</div>
+
+    <div class="question-card" id="q9-card">
+      <div class="question-number">Pergunta 9 de 12</div>
+      <div class="question-text">Quando você compara dois fornecedores, como considera os impostos?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Comparo somente o preço da nota fiscal</span></span></label>
+        <label class="option"><input type="radio" name="q9" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Sei que os impostos impactam, mas comparo pelo preço mesmo</span></span></label>
+        <label class="option"><input type="radio" name="q9" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Considero o ICMS, mas nem sempre incluo PIS/COFINS e IPI</span></span></label>
+        <label class="option"><input type="radio" name="q9" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Calculo o custo efetivo completo (ICMS + PIS/COFINS + IPI) antes de decidir</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q10-card">
+      <div class="question-number">Pergunta 10 de 12</div>
+      <div class="question-text">Você conhece e usa o conceito de Markup na precificação?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Nunca ouvi falar</span></span></label>
+        <label class="option"><input type="radio" name="q10" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Conheço o conceito, mas não calculo formalmente</span></span></label>
+        <label class="option"><input type="radio" name="q10" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Calculo o Markup, mas sem incluir todos os impostos</span></span></label>
+        <label class="option"><input type="radio" name="q10" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Calculo o Markup Divisor com carga tributária completa</span></span></label>
+      </div>
+    </div>
+
+    <!-- BLOCO 6: REGIME DA EMPRESA -->
+    <div class="section-label">Bloco 6 — Contexto da Empresa</div>
+
+    <div class="question-card" id="q11-card">
+      <div class="question-number">Pergunta 11 de 12</div>
+      <div class="question-text">Você sabe em qual regime tributário sua empresa está enquadrada?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Não sei o que é regime tributário</span></span></label>
+        <label class="option"><input type="radio" name="q11" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Sei que existe, mas não sei qual é o da minha empresa</span></span></label>
+        <label class="option"><input type="radio" name="q11" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Sei qual é o regime, mas não consigo explicar o impacto nas compras</span></span></label>
+        <label class="option"><input type="radio" name="q11" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Sei o regime e consigo explicar como ele afeta os créditos de ICMS e PIS/COFINS</span></span></label>
+      </div>
+    </div>
+
+    <div class="question-card" id="q12-card">
+      <div class="question-number">Pergunta 12 de 12</div>
+      <div class="question-text">Com que frequência você interage com a área fiscal/contábil da empresa por conta das compras?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="0" onchange="selectOption(this)"><span><span class="opt-label">A</span><span>Raramente ou nunca — não percebo essa necessidade</span></span></label>
+        <label class="option"><input type="radio" name="q12" value="1" onchange="selectOption(this)"><span><span class="opt-label">B</span><span>Às vezes, quando surge alguma dúvida pontual</span></span></label>
+        <label class="option"><input type="radio" name="q12" value="2" onchange="selectOption(this)"><span><span class="opt-label">C</span><span>Com frequência — uso o fiscal para validar análises de custo</span></span></label>
+        <label class="option"><input type="radio" name="q12" value="3" onchange="selectOption(this)"><span><span class="opt-label">D</span><span>Regularmente e de forma proativa — levo questões tributárias para a área</span></span></label>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn" id="btn-gerar" onclick="gerarResultado()" disabled>Ver meu perfil →</button>
+    </div>
+
+  </div><!-- fim #formulario -->
+
+  <!-- ── RESULTADO (visão do mentorado) ── -->
+  <div id="resultado">
+
+    <div class="result-hero" id="result-hero">
+      <div class="result-eyebrow">Diagnóstico · Mentoria Tributária para Compradores</div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-score" id="result-score"></div>
+    </div>
+
+    <!-- onde você está entre os perfis -->
+    <div class="result-card">
+      <h3>Onde você está</h3>
+      <div class="profile-grid">
+        <div class="profile-chip" id="chip-0"><div class="chip-title">Iniciante</div><div class="chip-range">0 – 10 pontos</div></div>
+        <div class="profile-chip" id="chip-1"><div class="chip-title">Comprador Júnior</div><div class="chip-range">11 – 20 pontos</div></div>
+        <div class="profile-chip" id="chip-2"><div class="chip-title">Comprador Sênior</div><div class="chip-range">21 – 29 pontos</div></div>
+        <div class="profile-chip" id="chip-3"><div class="chip-title">Gestor / Analista</div><div class="chip-range">30 – 36 pontos</div></div>
+      </div>
+    </div>
+
+    <!-- descrição do perfil -->
+    <div class="result-card">
+      <h3 id="res-desc-titulo">O que significa este perfil</h3>
+      <p id="res-descricao" style="font-size:14px;color:#334155;line-height:1.7;margin-bottom:14px;"></p>
+      <div class="alert-box" id="res-analise" style="margin-bottom:0;border-radius:8px;"></div>
+    </div>
+
+    <!-- próximo passo -->
+    <div class="result-card" style="text-align:center;padding:28px 24px;">
+      <p style="font-size:14px;color:#64748B;margin-bottom:6px;">Seu resultado foi enviado ao mentor.</p>
+      <p style="font-size:15px;font-weight:600;color:#1B3A6B;">Aguarde o contato de Fernando Ramos para agendar o primeiro encontro.</p>
+    </div>
+
+    <!-- status do envio de e-mail -->
+    <div id="email-status-wrap"></div>
+
+    <div class="result-actions">
+      <button class="btn-outline" id="btn-reenviar" onclick="reenviarEmail()" style="display:none">Reenviar ao mentor</button>
+      <button class="btn-outline" onclick="voltarFormulario()">Refazer</button>
+    </div>
+
+    <!-- botão visível apenas para o mentor (instrução discreta) -->
+    <p style="text-align:center;font-size:12px;color:#94A3B8;margin-top:20px">
+      <a href="#" onclick="gerarPDFMentor();return false;" style="color:#2563EB;text-decoration:none;font-weight:600">
+        📄 Gerar relatório completo para o mentor (PDF)
+      </a>
+    </p>
+
+  </div><!-- fim #resultado -->
+
+</div><!-- fim .container -->
+
+<!-- Toast de notificação -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+//  CONFIGURAÇÃO — apenas esta linha precisa ser editada
+//  Veja as instruções no comentário no topo do arquivo
+// ══════════════════════════════════════════════════════════════════
+const W3F_ACCESS_KEY = "aa94f535-9fc0-4b9d-810f-968249bfd1fb"; // ← única alteração necessária
+const EMAIL_MENTOR   = "fernando@excutivebpo.com.br";
+// ══════════════════════════════════════════════════════════════════
+
+// ── DADOS DAS PERGUNTAS ───────────────────────────────────────────
+const perguntas = [
+  { id: "q1",  texto: "Tempo de experiência em compras",            respostas: ["Menos de 1 ano","De 1 a 3 anos","De 3 a 7 anos","Mais de 7 anos"] },
+  { id: "q2",  texto: "Nível de autonomia em compras",              respostas: ["Compras esporádicas","Sigo processos definidos","Autonomia nas negociações","Gestão / análise estratégica"] },
+  { id: "q3",  texto: "O que verifica na NF-e",                     respostas: ["Só valor total e produtos","CFOP, sem entrar em impostos","Impostos destacados, mas dificuldade em interpretar","Todos os campos fiscais"] },
+  { id: "q4",  texto: "Conhecimento sobre NCM",                     respostas: ["Nunca ouvi falar","Sei que existe, não sei para que serve","Sei que define tributação","Uso para identificar alíquotas"] },
+  { id: "q5",  texto: "Entendimento do ICMS-ST",                    respostas: ["Não conheço","Já ouvi falar, sem entender o impacto","Identifico produtos com ST","Calculo e uso na comparação de fornecedores"] },
+  { id: "q6",  texto: "Uso do DIFAL nas compras",                   respostas: ["Não sei o que é DIFAL","Já ouvi, nunca calculei","Já me deparei, pedi ajuda","Calculo e incluo no custo efetivo"] },
+  { id: "q7",  texto: "Conhecimento de PIS/COFINS",                 respostas: ["Não sei o que são","Sei que existem, não distingo regimes","Sei que um gera crédito, mas não calculo","Identifico, calculo e uso na análise de custo"] },
+  { id: "q8",  texto: "Entendimento do monofásico",                 respostas: ["Não conheço o termo","Já ouvi, não sei o impacto","Sei que não gera crédito","Identifico pela NCM e ajusto o custo"] },
+  { id: "q9",  texto: "Como compara fornecedores com impostos",     respostas: ["Só pelo preço da nota","Sei que impacta, comparo pelo preço mesmo","Considero ICMS, mas não PIS/COFINS","Custo efetivo completo (ICMS + PIS/COFINS + IPI)"] },
+  { id: "q10", texto: "Uso do Markup na precificação",              respostas: ["Nunca ouvi falar","Conheço, não calculo formalmente","Calculo sem incluir todos os impostos","Calculo Markup Divisor com carga tributária completa"] },
+  { id: "q11", texto: "Conhecimento do regime tributário da empresa",respostas: ["Não sei o que é regime tributário","Sei que existe, não sei qual é da empresa","Sei o regime, não explico o impacto","Sei o regime e explico o impacto nas compras"] },
+  { id: "q12", texto: "Interação com a área fiscal",                respostas: ["Raramente ou nunca","Às vezes, em dúvidas pontuais","Com frequência, para validar análises","Regularmente e de forma proativa"] },
+];
+
+const perfis = [
+  {
+    nome: "Iniciante", cor: "#DC2626", faixa: "0 – 10 pontos",
+    // ── visível apenas para o mentorado na tela ──
+    descricao: "Você está no início da sua jornada com tributação — e isso é completamente normal. A maioria dos profissionais de compras não recebe essa formação de base. A boa notícia é que, com os conceitos certos, o progresso é rápido e os ganhos práticos aparecem logo nos primeiros encontros.",
+    analise: "Seu momento é de construção de base. Ao longo da mentoria você vai aprender a ler uma nota fiscal com olhar fiscal, entender por que o regime tributário da sua empresa importa na hora de comparar fornecedores, e dar os primeiros passos no cálculo do custo efetivo de compra — uma habilidade que vai diferenciar sua atuação.",
+    analiseCor: "alert-amber",
+    // ── visível apenas para o mentor (e-mail + PDF) ──
+    alertaMentor: "⚠️ Pontos de atenção: priorize a consolidação de conceitos básicos antes de avançar para cálculos. O Encontro 1 provavelmente precisará de mais tempo para nivelamento.",
+    recomendacoes: [
+      { titulo: "Encontro 1 ampliado",                  desc: "Dedicar mais tempo ao diagnóstico e ao nivelamento de conceitos (crédito fiscal, base de cálculo, CFOP). Não avançar sem confirmar que esses pilares estão assimilados." },
+      { titulo: "Exemplos com valores simples",         desc: "Usar sempre exemplos com valores redondos e produtos do cotidiano do mentorado antes de introduzir fórmulas e siglas." },
+      { titulo: "Ritmo reduzido nos Encontros 2 e 3",   desc: "Não avançar para ST, monofásico ou DIFAL antes de o ICMS e PIS/COFINS básicos estarem sólidos. Preferir profundidade à velocidade." },
+      { titulo: "Encontro 5 adaptado",                  desc: "Substituir a apresentação autônoma por um exercício guiado conjunto, com o mentor conduzindo e o mentorado respondendo." },
+    ]
+  },
+  {
+    nome: "Comprador Júnior", cor: "#D97706", faixa: "11 – 20 pontos",
+    descricao: "Você já tem experiência prática em compras e conhece bem o processo — mas a tributação ainda não faz parte do seu toolkit de análise. Isso é mais comum do que parece, e é exatamente o que a mentoria vai resolver.",
+    analise: "Seu momento é de conexão. Você já sabe comprar; agora vai aprender a comprar considerando o imposto como parte do custo real. Os ganhos serão imediatos: você vai começar a enxergar diferenças de custo que antes passavam despercebidas entre fornecedores com regimes diferentes.",
+    analiseCor: "alert-amber",
+    alertaMentor: "💡 Pontos de atenção: o mentorado conhece o processo operacional, mas a tributação ainda é uma caixa preta. Foque em conectar os impostos às decisões de compra que ele já toma no dia a dia.",
+    recomendacoes: [
+      { titulo: "Ênfase no Encontro 2 com material real", desc: "Levar NF-es reais do mentorado para praticar a leitura de ICMS, ST e DIFAL no próprio material dele, não em exemplos genéricos." },
+      { titulo: "Tarefas com gabarito",                   desc: "Fornecer exercícios com resposta esperada para que o mentorado possa se autoavaliar entre os encontros." },
+      { titulo: "Encontro 4 com planilha modelo",         desc: "Fornecer planilha pronta de Markup para o mentorado adaptar à sua realidade, sem precisar construir do zero." },
+      { titulo: "Encontro 5 com consulta permitida",      desc: "Permitir consulta ao material durante a apresentação dos 10 produtos; avaliar o raciocínio, não a memorização." },
+    ]
+  },
+  {
+    nome: "Comprador Sênior", cor: "#2563EB", faixa: "21 – 29 pontos",
+    descricao: "Você já tem uma base sólida. Considera os principais impostos nas suas análises e tem boa sensibilidade sobre quando o fiscal impacta a decisão de compra. A mentoria vai formalizar e aprofundar o que você já faz intuitivamente.",
+    analise: "Seu momento é de aprofundamento. As lacunas estão nos detalhes — produtos monofásicos, DIFAL em compras interestaduais, Markup Divisor calculado com a carga tributária real. Preencher esses pontos vai elevar sua análise de boa para precisa.",
+    analiseCor: "alert-green",
+    alertaMentor: "✅ Pontos de atenção: o mentorado já funciona bem na prática. O valor da mentoria estará nos detalhes técnicos e na sistematização do que ele já faz por intuição.",
+    recomendacoes: [
+      { titulo: "Encontros 1 e 2 em ritmo mais rápido",  desc: "Consolidar rapidamente o que já sabe; reservar tempo adicional para ST com MVA, DIFAL interestadual e casos especiais." },
+      { titulo: "Foco no Encontro 3 — lacunas federais", desc: "Monofásico e Tabela TIPI são os pontos que geralmente têm mais lacunas neste perfil. Aprofundar com exemplos da carteira real do mentorado." },
+      { titulo: "Encontro 4 com dados reais",            desc: "Usar dois fornecedores reais do mentorado com regimes diferentes para calcular custo efetivo e Markup correto." },
+      { titulo: "Encontro 5 completo e autônomo",        desc: "O mentorado apresenta os 10 produtos sem suporte prévio; o mentor atua como avaliador crítico, questionando o raciocínio." },
+    ]
+  },
+  {
+    nome: "Gestor / Analista", cor: "#16A34A", faixa: "30 – 36 pontos",
+    descricao: "Você domina os fundamentos e já usa os impostos como ferramenta estratégica nas compras. Conhece os principais regimes, consegue calcular créditos e inclui o custo tributário nas suas análises de fornecedores.",
+    analise: "Seu momento é de precisão e sistematização. A mentoria vai consolidar o que você já pratica, fechar eventuais lacunas técnicas específicas e garantir que esse conhecimento esteja formalizado o suficiente para ser replicado no seu time.",
+    analiseCor: "alert-green",
+    alertaMentor: "🎯 Pontos de atenção: acelere os Encontros 1 e 2. O valor estará no Encontro 3 (casos avançados de monofásico e TIPI), no Encontro 4 (Markup Divisor com carga real) e na troca técnica do Encontro 5.",
+    recomendacoes: [
+      { titulo: "Encontros 1 e 2 condensados",           desc: "Focar apenas no que ainda é lacuna; não repetir o que o mentorado já domina. Usar o tempo ganho para aprofundar casos complexos." },
+      { titulo: "Aprofundamento no Encontro 3",          desc: "Explorar isenção, alíquota zero, suspensão e seus impactos no crédito de PIS/COFINS. Trabalhar casos de monofásico parcial e misto." },
+      { titulo: "Encontro 4 com análise da carteira",   desc: "Calcular o Markup atual praticado pelo mentorado e comparar com o Markup Divisor correto — identificar onde há margem sendo perdida." },
+      { titulo: "Encontro 5 como revisão técnica",       desc: "O mentor assume papel de auditor fiscal; o mentorado defende cada análise justificando o regime, a alíquota e o custo efetivo calculado." },
+    ]
+  },
+];
+
+// ── ESTADO GLOBAL ─────────────────────────────────────────────────
+let _ultimoResultado = null;
+
+// ── PROGRESSO ─────────────────────────────────────────────────────
+function updateProgress() {
+  let count = 0;
+  perguntas.forEach(p => { if (document.querySelector(`input[name="${p.id}"]:checked`)) count++; });
+  const nome = document.getElementById('nome').value.trim();
+  const pct  = Math.round((count / 12) * 100);
+  document.getElementById('prog-label').textContent = `${count} de 12 respondidas`;
+  document.getElementById('prog-pct').textContent   = `${pct}%`;
+  document.getElementById('prog-fill').style.width  = `${pct}%`;
+  document.getElementById('btn-gerar').disabled = !(count === 12 && nome.length > 1);
+}
+
+function selectOption(radio) {
+  document.querySelectorAll(`input[name="${radio.name}"]`).forEach(r => r.closest('.option').classList.remove('selected'));
+  radio.closest('.option').classList.add('selected');
+  document.getElementById(`${radio.name}-card`).classList.add('answered');
+  updateProgress();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+function showToast(msg, tipo = '', ms = 4000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast show ${tipo}`;
+  setTimeout(() => { t.className = 'toast'; }, ms);
+}
+
+// ── ENVIO DE E-MAIL ───────────────────────────────────────────────
+function setEmailStatus(tipo, html) {
+  document.getElementById('email-status-wrap').innerHTML =
+    `<div class="email-status ${tipo}">${html}</div>`;
+}
+
+async function enviarEmail(dados) {
+  const { nome, perfil, pontos, faixa, respostas, data } = dados;
+
+  if (!W3F_ACCESS_KEY || W3F_ACCESS_KEY === 'COLE_SUA_CHAVE_AQUI') {
+    setEmailStatus('failed',
+      '⚠️ <strong>Envio automático ainda não ativado.</strong> ' +
+      'Siga o passo no topo do arquivo HTML. ' +
+      'Por enquanto clique em <strong>"Reenviar ao mentor"</strong> abaixo.');
+    document.getElementById('btn-reenviar').style.display = 'inline-block';
+    return;
+  }
+
+  setEmailStatus('sending', '<div class="spinner"></div> Enviando resultado para o mentor…');
+
+  const linhasRespostas = respostas.map((r, i) =>
+    `${String(i+1).padStart(2,'0')}. ${r.pergunta}\n    → ${r.resposta}`).join('\n');
+
+  const linhasRec = perfil.recomendacoes.map((r, i) =>
+    `${i+1}. ${r.titulo}\n   ${r.desc}`).join('\n\n');
+
+  const corpo =
+`DIAGNÓSTICO DE PERFIL — MENTORIA TRIBUTÁRIA PARA COMPRADORES
+═══════════════════════════════════════════════════════════════
+Mentorado : ${nome}
+Perfil    : ${perfil.nome}
+Pontuação : ${pontos} de 36 pontos  (${faixa})
+Data      : ${data}
+
+───────────────────────────────────────────────────────────────
+RESPOSTAS DETALHADAS
+───────────────────────────────────────────────────────────────
+${linhasRespostas}
+
+───────────────────────────────────────────────────────────────
+ORIENTAÇÕES PARA O MENTOR
+───────────────────────────────────────────────────────────────
+${perfil.alertaMentor}
+
+${linhasRec}
+
+───────────────────────────────────────────────────────────────
+Diagnóstico de Perfil · Mentoria Tributária para Compradores
+Fernando Ramos — fernando@excutivebpo.com.br`;
+
+  try {
+    const resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_ACCESS_KEY,
+        subject:    `Diagnóstico — ${nome} · ${perfil.nome} · ${pontos}/36 pts`,
+        from_name:  'Diagnóstico Mentoria Tributária',
+        message:    corpo,
+        Mentorado:  nome,
+        Perfil:     perfil.nome,
+        Pontuação:  `${pontos} / 36  (${faixa})`,
+        Data:       data,
+      })
+    });
+    const json = await resp.json();
+    if (json.success) {
+      setEmailStatus('sent',
+        `✅ <strong>Resultado enviado!</strong> O diagnóstico de <strong>${nome}</strong> chegará em ${EMAIL_MENTOR}.`);
+      showToast('✅ E-mail enviado ao mentor!', 'ok');
+    } else { throw new Error(json.message); }
+  } catch {
+    setEmailStatus('failed',
+      '❌ <strong>Falha no envio automático.</strong> Use o botão "Reenviar ao mentor" abaixo.');
+    document.getElementById('btn-reenviar').style.display = 'inline-block';
+    showToast('Falha no envio — use o botão de reenvio', 'err', 6000);
+  }
+}
+
+// ── MAILTO FALLBACK ───────────────────────────────────────────────
+function reenviarEmail() {
+  if (!_ultimoResultado) return;
+  const { nome, perfil, pontos, faixa, respostas } = _ultimoResultado;
+  const linhas = respostas.map((r,i) => `${i+1}. ${r.pergunta}: ${r.resposta}`).join('\n');
+  const recs   = perfil.recomendacoes.map((r,i) => `${i+1}. ${r.titulo}: ${r.desc}`).join('\n');
+  const assunto = encodeURIComponent(`Diagnóstico — ${nome} · ${perfil.nome}`);
+  const body = encodeURIComponent(
+    `DIAGNÓSTICO DE PERFIL — MENTORIA TRIBUTÁRIA\n\nMentorado: ${nome}\nPerfil: ${perfil.nome}\nPontuação: ${pontos} de 36 (${faixa})\n\nRESPOSTAS:\n${linhas}\n\nORIENTAÇÕES PARA O MENTOR:\n${perfil.alertaMentor}\n\n${recs}`
+  );
+  window.location.href = `mailto:${EMAIL_MENTOR}?subject=${assunto}&body=${body}`;
+}
+
+// ── PDF DO MENTOR ─────────────────────────────────────────────────
+function gerarPDFMentor() {
+  if (!_ultimoResultado) return;
+  const { nome, perfil, pontos, faixa, respostas, data } = _ultimoResultado;
+
+  const chips = perfis.map((p, i) => {
+    const ativo = p.nome === perfil.nome;
+    return `<div style="border:2px solid ${ativo ? perfil.cor : '#CBD5E1'};border-radius:8px;padding:10px 14px;background:${ativo ? perfil.cor + '15' : '#fff'}">
+      <div style="font-weight:700;color:${ativo ? perfil.cor : '#1E293B'};font-size:13px">${p.nome}</div>
+      <div style="color:#64748B;font-size:11px">${p.faixa}</div>
+    </div>`;
+  }).join('');
+
+  const tabelaRespostas = respostas.map((r, i) =>
+    `<tr style="background:${i%2===0?'#F8FAFC':'#fff'}">
+       <td style="padding:8px 12px;color:#64748B;font-size:13px;border-bottom:1px solid #F1F5F9">${r.pergunta}</td>
+       <td style="padding:8px 12px;font-weight:600;font-size:13px;border-bottom:1px solid #F1F5F9;text-align:right">${r.resposta}</td>
+     </tr>`
+  ).join('');
+
+  const listaRec = perfil.recomendacoes.map((r, i) =>
+    `<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F1F5F9">
+       <div style="background:#1B3A6B;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px">${i+1}</div>
+       <div>
+         <div style="font-weight:700;color:#1B3A6B;font-size:13px;margin-bottom:3px">${r.titulo}</div>
+         <div style="color:#475569;font-size:13px;line-height:1.5">${r.desc}</div>
+       </div>
+     </div>`
+  ).join('');
+
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Relatório — ${nome}</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',Arial,sans-serif; }
+  body { background:#fff; color:#1E293B; padding:40px 48px; }
+  @media print {
+    body { padding:20px 28px; }
+    .no-print { display:none !important; }
+    @page { margin:1.5cm; }
+  }
+</style></head><body>
+
+<!-- cabeçalho -->
+<div style="background:#1B3A6B;color:#fff;border-radius:12px;padding:28px 32px;margin-bottom:24px">
+  <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#93C5FD;margin-bottom:6px">Diagnóstico de Perfil · Mentoria Tributária para Compradores</div>
+  <div style="font-size:13px;color:#BFDBFE;margin-bottom:4px">${nome}</div>
+  <div style="font-size:28px;font-weight:800;margin-bottom:6px">${perfil.nome}</div>
+  <div style="font-size:13px;color:#93C5FD">${pontos} de 36 pontos · ${faixa} · ${data}</div>
+</div>
+
+<!-- chips de perfil -->
+<div style="background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;margin-bottom:16px">
+  <div style="font-weight:700;color:#1B3A6B;font-size:14px;margin-bottom:14px">Posição entre os perfis</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${chips}</div>
+</div>
+
+<!-- alerta do mentor -->
+<div style="background:#FEF3C7;border-left:4px solid #D97706;border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:13px;color:#92400E">
+  <strong>Orientação para o mentor:</strong> ${perfil.alertaMentor.replace(/^[^\s]+\s/,'')}
+</div>
+
+<!-- respostas -->
+<div style="background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;margin-bottom:16px">
+  <div style="font-weight:700;color:#1B3A6B;font-size:14px;margin-bottom:14px">Respostas do mentorado</div>
+  <table style="width:100%;border-collapse:collapse">${tabelaRespostas}</table>
+</div>
+
+<!-- recomendações -->
+<div style="background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <div style="font-weight:700;color:#1B3A6B;font-size:14px;margin-bottom:4px">Recomendações para a mentoria</div>
+  <div style="font-size:12px;color:#64748B;margin-bottom:14px">Visível apenas para o mentor</div>
+  ${listaRec}
+</div>
+
+<!-- rodapé -->
+<div style="text-align:center;font-size:12px;color:#94A3B8;border-top:1px solid #E2E8F0;padding-top:16px">
+  Diagnóstico de Perfil · Mentoria Tributária para Compradores · Fernando Ramos
+</div>
+
+<div class="no-print" style="text-align:center;margin-top:28px">
+  <button onclick="window.print()" style="background:#1B3A6B;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer">
+    Salvar como PDF
+  </button>
+</div>
+
+<script>window.onload = () => window.print();<\/script>
+</body></html>`;
+
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+// ── GERAR RESULTADO ───────────────────────────────────────────────
+function gerarResultado() {
+  let totalPts = 0;
+  const respostas = [];
+
+  perguntas.forEach(p => {
+    const checked = document.querySelector(`input[name="${p.id}"]:checked`);
+    const val = checked ? parseInt(checked.value) : 0;
+    totalPts += val;
+    respostas.push({ pergunta: p.texto, resposta: p.respostas[val], pontos: val });
+  });
+
+  let perfilIdx = totalPts <= 10 ? 0 : totalPts <= 20 ? 1 : totalPts <= 29 ? 2 : 3;
+  const perfil  = perfis[perfilIdx];
+  const nome    = document.getElementById('nome').value.trim();
+  const data    = new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+
+  // Salva para reenvio e PDF
+  _ultimoResultado = { nome, perfil, pontos: totalPts, faixa: perfil.faixa, respostas, data };
+
+  // Hero
+  document.getElementById('result-hero').style.background = perfil.cor;
+  document.getElementById('result-name').textContent  = nome;
+  document.getElementById('result-title').textContent = perfil.nome;
+  document.getElementById('result-score').textContent = `${totalPts} de 36 pontos · ${perfil.faixa}`;
+
+  // Chips
+  for (let i = 0; i < 4; i++)
+    document.getElementById(`chip-${i}`).classList.toggle('active', i === perfilIdx);
+
+  // Descrição e análise (visível ao mentorado)
+  document.getElementById('res-desc-titulo').textContent = `${perfil.nome} — o que significa`;
+  document.getElementById('res-descricao').textContent   = perfil.descricao;
+  const analiseEl = document.getElementById('res-analise');
+  analiseEl.className   = `alert-box ${perfil.analiseCor}`;
+  analiseEl.textContent = perfil.analise;
+
+  // Exibe resultado
+  document.getElementById('formulario').style.display = 'none';
+  document.getElementById('resultado').style.display  = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Envia e-mail ao mentor
+  enviarEmail(_ultimoResultado);
+}
+
+function voltarFormulario() {
+  document.getElementById('resultado').style.display  = 'none';
+  document.getElementById('formulario').style.display = 'block';
+  document.getElementById('email-status-wrap').innerHTML = '';
+  document.getElementById('btn-reenviar').style.display  = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+</script>
+</body>
+</html>
